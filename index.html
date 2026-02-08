@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới thiệu môn Tin học - Công nghệ số</title>
+    <style>
+        :root {
+            --primary-color: #00d4ff;
+            --bg-dark: #0a0a0a;
+            --card-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #050505 0%, #0a192f 100%);
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .snow {
+            position: fixed;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.5);
+            pointer-events: none;
+            z-index: 9999;
+            animation: fall linear infinite;
+        }
+        @keyframes fall { to { transform: translateY(105vh); } }
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 15px 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin: 0 15px; }
+        nav ul li a { color: white; text-decoration: none; font-weight: 500; transition: 0.3s; text-transform: uppercase; font-size: 14px; }
+        nav ul li a:hover { color: var(--primary-color); text-shadow: 0 0 10px var(--primary-color); }
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1920') no-repeat center center/cover;
+            position: relative;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 2s;
+        }
+
+        header h1 { font-size: 64px; letter-spacing: 5px; color: white; text-transform: uppercase; margin-bottom: 10px; }
+        header p { font-size: 20px; color: var(--primary-color); margin-bottom: 30px; }
+
+        .btn-discover {
+            padding: 15px 40px;
+            font-size: 18px;
+            background: #ffea00;
+            border: none;
+            border-radius: 50px;
+            color: #333;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.4s;
+            text-transform: uppercase;
+        }
+        .btn-discover:hover { transform: scale(1.1); box-shadow: 0 0 20px #ffea00; }
+        section { padding: 80px 10%; }
+        h2 { font-size: 32px; color: var(--primary-color); margin-bottom: 40px; text-transform: uppercase; border-left: 5px solid var(--primary-color); padding-left: 15px; }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.4s;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+
+        .card img { width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid rgba(0, 212, 255, 0.2); }
+        .card h3 { margin: 20px 0 10px; color: var(--primary-color); text-transform: uppercase; }
+        .card p { padding: 0 20px; font-size: 14px; opacity: 0.8; }
+        .history-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .timeline { flex: 1; border-left: 2px solid var(--primary-color); padding-left: 30px; }
+        .timeline-item { margin-bottom: 30px; }
+        .timeline-item h4 { color: var(--primary-color); font-size: 20px; }
+
+        .history-img { flex: 1; border-radius: 15px; border: 2px solid var(--primary-color); }
+
+        footer {
+            background: #000;
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+            font-size: 14px;
+            opacity: 0.6;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+         .join-section {
+            padding: 80px 8%;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .join-image { flex: 1; min-width: 300px; }
+        .join-image img { width: 100%; border-radius: 20px; }
+        .join-form { flex: 1; min-width: 300px; }
+
+        input, select {
+            width: 100%; padding: 15px; margin-bottom: 15px;
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            color: white; border-radius: 10px;
+        }
+
+        .btn-main {
+            padding: 15px 40px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border: none; border-radius: 50px; color: white; font-weight: bold;
+            cursor: pointer; transition: 0.3s; width: 100%;
+        }
+
+        footer { text-align: center; padding: 40px; border-top: 1px solid var(--card-bg); }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">TIN HỌC 4.0</div>
+        <ul>
+            <li><a href="#">Trang chủ</a></li>
+            <li><a href="#gioithieu">Giới thiệu</a></li>
+            <li><a href="#noidung">Nội dung</a></li>
+            <li><a href="#ungdung">Ứng dụng</a></li>
+            <li><a href="#lichsu">Lịch sử</a></li>
+            <li><a href="#ketluan">Kết luận</a></li>
+        </ul>
+        
+        <div id="music-control" style="cursor:pointer" onclick="toggleMusic()">🎵 Mở nhạc</div>
+    </nav>
+
+    <header>
+        <div class="header-content">
+            <h1>MÔN TIN HỌC</h1>
+            <p>Môn học nền tảng của kỷ nguyên số và công nghệ hiện đại</p>
+            <button class="btn-discover" onclick="document.getElementById('gioithieu').scrollIntoView({behavior:'smooth'})">Khám phá ngay</button>
+        </div>
+    </header>
+
+    <section id="gioithieu">
+        <h2>Giới thiệu môn Tin học</h2>
+        <div class="cards">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=500" alt="Máy tính">
+                <h3>💻 Máy tính</h3>
+                <p>Tìm hiểu cấu trúc, phần cứng và nguyên lý hoạt động của các hệ thống tính toán hiện đại.</p>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500" alt="Lập trình">
+                <h3>⌨️ Lập trình</h3>
+                <p>Học cách viết mã, xây dựng phần mềm và phát triển tư duy thuật toán logic.</p>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=500" alt="Internet">
+                <h3>🌐 Internet</h3>
+                <p>Khám phá thế giới mạng toàn cầu, an toàn thông tin và kết nối vạn vật (IoT).</p>
+            </div>
+        </div>
+    </section>
+    <section id="noidung">
+<h2>Nội dung môn Tin học</h2>
+<div class="cards">
+    <div class="card">
+        <h3>Máy tính</h3>
+        <p>
+            Tìm hiểu cấu trúc phần cứng, phần mềm, cách máy tính hoạt động
+            và xử lý thông tin.
+        </p>
+        <p>Học cách sử dụng Windows, Word, Excel, PowerPoint và các phần mềm khác.</p>
+    </div>
+    <div class="card">
+        <h3>Lập trình</h3>
+        <p>
+            Học cách viết chương trình, tư duy thuật toán và giải quyết
+            bài toán bằng ngôn ngữ lập trình.
+        </p>
+        <p>Làm quen với cách viết chương trình, tư duy logic và giải quyết bài toán bằng máy tính.</p>
+    </div>
+    <div class="card">
+        <h3>Internet</h3>
+        <p>
+            Sử dụng Internet an toàn, hiệu quả trong học tập và cuộc sống.
+        </p>
+        <p>Biết cách bảo vệ dữ liệu cá nhân và sử dụng Internet đúng cách.</p>
+    </div>
+    <div class="card">
+      <h3>Vai trò của môn Tin học</h3>
+      <p>Tin học giúp học sinh phát triển tư duy logic, khả năng sáng tạo và kỹ năng sử dụng công nghệ.</p>
+      <p>Đây là môn học quan trọng vì công nghệ thông tin được áp dụng trong hầu hết các ngành nghề hiện nay.</p>
+    </div>
+   
+<section id="ungdung" style="background: rgba(0,0,0,0.3);">
+        <h2>Ứng dụng thực tế</h2>
+        <div class="cards">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=500" alt="Giáo dục">
+                <h3>Giáo dục</h3>
+                <p>Học tập trực tuyến, thực tế ảo VR và các phần mềm mô phỏng tri thức.</p>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=500" alt="Y tế">
+                <h3>Y tế</h3>
+                <p>Ứng dụng AI trong chẩn đoán, quản lý dữ liệu bệnh nhân và robot phẫu thuật.</p>
+            </div>
+<div class="cards">
+            <div class="card">
+                <img src="https://ssbm.edu.vn/wp-content/uploads/2023/07/kinh-te-tai-chinh.png" alt="Giáo dục">
+                <h3>Kinh tế – kinh doanh</h3>
+                <p>Quản lí bán hàng, kế toán
+Thương mại điện tử
+Quảng cáo, tiếp thị số
+Thanh toán không dùng tiền mặt</p>
+</div>
+<div class="cards">
+            <div class="card">
+                <img src="https://blogcdn.muaban.net/wp-content/uploads/2023/01/04085254/giao-tiep-la-gi-vai-tro-cua-giao-tiep.jpg" alt="Đời sống – xã hội">
+                <h3> Đời sống – xã hội</h3>
+                <p>Liên lạc qua mạng xã hội
+Giải trí số (xem phim, nghe nhạc, game)
+Dịch vụ công trực tuyến</p>
+</div>
+    <section id="lichsu">
+        <h2>Lịch sử phát triển</h2>
+        <div class="history-container">
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>1940 - 1950</h4>
+                    <p>Sự xuất hiện của những cỗ máy tính khổng lồ đầu tiên.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>1970 - 1980</h4>
+                    <p>Cuộc cách mạng máy tính cá nhân (PC) bắt đầu.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Hiện nay</h4>
+                    <p>Trí tuệ nhân tạo (AI) và kỷ nguyên 4.0 bùng nổ.</p>
+                </div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600" class="history-img" alt="History">
+        </div>
+        </section>
+          <section id="ketluan">
+<h2>Kết luận</h2>
+  <div class="timeline">
+    <div>
+<p> Tin học là chìa khóa mở ra tương lai công nghệ.
+</p>
+      <div>
+        <p>Học tốt Tin học giúp chúng ta tự tin bước vào thời đại số.
+</p>
+      </div>
+      <div></div>
+      <p>Môn Tin học đóng vai trò vô cùng quan trọng trong xã hội hiện đại.</p>
+    </div>
+    <div>
+<p>
+Hãy học Tin học với niềm đam mê và sáng tạo!
+</p>
+    </div>
+</section>
+         <h2 class="section-title">Video Truyền Cảm Hứng</h2>
+      <div class="video-container-fixed">
+    <iframe 
+        src="https://www.youtube.com/embed/TarWJ0E8bB4?rel=0&modestbranding=1&showinfo=0&iv_load_policy=3&hl=vi" 
+        title="Video giới thiệu Tin học" 
+        frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+        allowfullscreen>
+    </iframe>
+</div>
+
+<style>
+    .video-container-fixed {
+        position: relative;
+        width: 100%;
+        max-width: 850px; 
+        margin: 40px auto;
+        aspect-ratio: 16 / 9; 
+        background: #000;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        border: 2px solid #2ecc71;
+    }
+
+    .video-container-fixed iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+    }
+    .video-container-fixed::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 60px; 
+        z-index: 2;
+        background: transparent;
+        pointer-events: none; /
+    }
+</style>
+
+       <div class="join-form">
+            <h2>Gia Nhập Cộng Đồng</h2>
+            <p style="margin-bottom: 20px; color: #aaa;">Nhận tài liệu miễn phí và lộ trình học tập mỗi tuần.</p>
+            <form>
+                <input type="text" placeholder="Họ và tên">
+                <input type="email" placeholder="Email nhận tài liệu">
+                <select>
+                    <option>Chọn trình độ của bạn</option>
+                    <option>Người mới bắt đầu</option>
+                    <option>Đã có căn bản</option>
+                </select>
+                <button type="submit" class="btn-main">Đăng Ký Ngay</button>
+            </form>
+    </section>
+<footer>
+        <p>© 2026 WEBSITE GIỚI THIỆU VỀ TIN HỌC</p>
+    </footer>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-creativeminds.mp3" type="audio/mp3">
+    </audio>
+
+    <script>
+        function createSnow() {
+            const snow = document.createElement("div");
+            snow.className = "snow";
+            snow.innerHTML = "❄";
+            snow.style.left = Math.random() * 100 + "vw";
+            snow.style.fontSize = Math.random() * 20 + 10 + "px";
+            snow.style.animationDuration = Math.random() * 3 + 4 + "s";
+            snow.style.opacity = Math.random();
+            document.body.appendChild(snow);
+            setTimeout(() => snow.remove(), 5000);
+        }
+        setInterval(createSnow, 200);
+        const music = document.getElementById("bgMusic");
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                document.getElementById("music-control").innerHTML = "🔊 Đang phát";
+            } else {
+                music.pause();
+                document.getElementById("music-control").innerHTML = "🔇 Tắt nhạc";
+            }
+        }
+    </script>
+</body>
+</html>
